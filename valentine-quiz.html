@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp 6s infinite;
+}
+@keyframes floatUp {
+    0% { bottom: -10px; opacity: 0; }
+    50% { opacity: 1; }
+    100% { bottom: 100vh; opacity: 0; }
+}
+
+/* Cupid arrow */
+.cupid {
+    position: absolute;
+    top: 10%;
+    left: -100px;
+    font-size: 40px;
+    animation: shoot 5s infinite;
+}
+@keyframes shoot {
+    0% { left: -100px; }
+    50% { left: 110%; }
+    100% { left: 110%; }
+}
+
+.card {
+    background: #fff;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    display: none;
+}
+
+.card.active {
+    display: block;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    color: #555;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 25px;
+    background: #ffe3ea;
+    color: #ff4d6d;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+.tease {
+    color: #ff4d6d;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.cute-msg {
+    margin-top: 12px;
+    font-size: 15px;
+    color: #ff4d6d;
+    font-weight: 500;
+    display: none;
+}
+
+.img-options {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+}
+
+.img-options img {
+    width: 120px;
+    height: 120px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 3px solid transparent;
+}
+
+.img-options img:hover {
+    transform: scale(1.05);
+    border-color: #ff4d6d;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="cupid">🏹💘</div>
+
+<!-- Love Letter -->
+<div class="card active" id="letter">
+    <h1>My Love 💌</h1>
+    <p>
+        Roses are red,<br>
+        Violets are blue,<br>
+        Before Valentine’s Day,<br>
+        I have a small quiz for you 😘
+    </p>
+    <button id="openLetter">Open 💖</button>
+</div>
+
+<!-- Q1 -->
+<div class="card" id="q1">
+    <h1>Question 1</h1>
+    <p>Who do I love the most?</p>
+    <button class="wrong">Food 🍕</button>
+    <button class="correct" data-msg="Of course it’s you 😘❤️">You ❤️</button>
+    <button class="wrong">Sleep 😴</button>
+    <div class="tease"></div>
+    <div class="cute-msg"></div>
+</div>
+
+<!-- Q2 Song -->
+<div class="card" id="q2">
+    <h1>Question 2 🎵</h1>
+    <p>My favorite song?</p>
+    <button class="song-correct" data-song="song" data-msg="You know it 😘❤️">Our Song 💕</button>
+    <button class="wrong">Any random song 😜</button>
+    <audio id="song">
+        <!-- 🔴 Replace this link -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <div class="tease"></div>
+    <div class="cute-msg"></div>
+</div>
+<!-- Image question -->
+<div class="card" id="qImage">
+    <h1>Picture Question 📸</h1>
+    <p>Which image reminds you of us?</p>
+
+    <div class="img-options">
+        <img src="https://via.placeholder.com/120x120?text=Us+❤️" class="img-correct">
+        <img src="https://via.placeholder.com/120x120?text=Nope" class="img-wrong">
+    </div>
+
+    <div class="tease"></div>
+    <div class="cute-msg"></div>
+</div>
+
+<!-- Valentine Question -->
+<div class="card" id="q3">
+    <h1>One Last Question 💘</h1>
+    <p>Will you be my Valentine?</p>
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- End -->
+<div class="card" id="end">
+    <h1>YAYYY 💖</h1>
+    <p>
+        You’re stuck with me forever 😘<br>
+        Happy Valentine’s Day, my love 💕
+    </p>
+</div>
+
+<script>
+$(document).ready(function(){
+
+    function next(current, next) {
+        $("#" + current).fadeOut(300, function(){
+            $("#" + next).fadeIn(300);
+        });
+    }
+
+    $("#openLetter").click(() => next("letter", "q1"));
+
+    $(".wrong").click(function(){
+        $(this).siblings(".tease").text("Oops 😜 Wrong answer! Try again 💕");
+    });
+
+   // $(".correct").click(() => next("q1", "q2"));
+    
+   $(".correct").click(function () {
+    const card = $(this).closest(".card");
+    const msg = $(this).data("msg");
+
+    // Hide tease if visible
+    card.find(".tease").hide().text("");
+
+    // Show cute message
+    card.find(".cute-msg")
+        .text(msg)
+        .fadeIn(200);
+
+    setTimeout(() => {
+        card.find(".cute-msg").fadeOut(200);
+        next("q1", "q2");
+    }, 1600);
+  });
+
+
+    $("#q2 button[data-song]").click(function(){
+    document.getElementById("song").play();
+
+    setTimeout(() => {
+        stopSong();
+        next("q2", "qImage");
+    }, 4000); // plays song for 4 seconds
+    });
+
+
+    $("#yesBtn").click(() => next("q3", "end"));
+
+    // Runaway NO button 😈
+    $("#noBtn").mouseenter(function(){
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 200 - 100;
+        $(this).css({
+            transform: `translate(${x}px, ${y}px)`
+        });
+    });
+
+    // Floating hearts generator
+    setInterval(() => {
+        const heart = $("<div class='heart'>❤️</div>");
+        heart.css({
+            left: Math.random() * 100 + "vw",
+            fontSize: Math.random() * 20 + 10 + "px"
+        });
+        $("body").append(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 600);
+    
+    $(".song-correct").one("click", function () {
+    const card = $(this).closest(".card");
+    const msg = $(this).data("msg");
+    const audio = document.getElementById("song");
+
+    card.find(".tease").hide().text(""); // 👈 FIX
+
+    card.find(".cute-msg").text(msg).fadeIn(200);
+    card.find("button").prop("disabled", true);
+
+    audio.play();
+
+    setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+        card.find(".cute-msg").fadeOut(200, () => {
+            next("q2", "qImage");
+        });
+    }, 3500);
+    });
+
+  //Image Question
+  $(".img-wrong").click(function(){
+    $(this).closest(".card")
+           .find(".tease")
+           .text("Hehe 😜 not this one, try again 💕");
+    });
+
+  $(".img-correct").click(function(){
+    const card = $(this).closest(".card");
+    card.find(".cute-msg")
+        .text("This is so us 🥹❤️")
+        .fadeIn(200);
+
+    setTimeout(() => {
+        next("qImage", "q3");
+    }, 1800);
+  });
+
+    function stopSong() {
+      const audio = document.getElementById("song");
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+});
+</script>
+
+</body>
+</html>
